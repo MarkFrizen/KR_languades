@@ -1,0 +1,1067 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/drug-interactions.owl"
+         xmlns="http://example.org/drug-interactions.owl#">
+
+<owl:Ontology rdf:about="http://example.org/drug-interactions.owl"/>
+
+<owl:ObjectProperty rdf:about="#contains">
+  <rdfs:domain rdf:resource="#Drug"/>
+  <rdfs:range rdf:resource="#Ingredient"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#inhibits">
+  <rdfs:domain rdf:resource="#Ingredient"/>
+  <rdfs:range rdf:resource="#Enzyme"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#metabolizedBy">
+  <rdfs:domain rdf:resource="#Ingredient"/>
+  <rdfs:range rdf:resource="#Enzyme"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#actsOn">
+  <rdfs:domain rdf:resource="#Ingredient"/>
+  <rdfs:range rdf:resource="#Enzyme"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#interactsWith">
+  <rdfs:domain rdf:resource="#Ingredient"/>
+  <rdfs:range rdf:resource="#Ingredient"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#contraindicatedIn">
+  <rdfs:domain rdf:resource="#Ingredient"/>
+  <rdfs:range rdf:resource="#Disease"/>
+</owl:ObjectProperty>
+
+<owl:Class rdf:about="#Ingredient">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Drug">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Disease">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Enzyme">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SideEffect">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#warfarin">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <metabolizedBy rdf:resource="#cyp3a4"/>
+  <metabolizedBy rdf:resource="#cyp2c9"/>
+  <actsOn rdf:resource="#vkorc1"/>
+  <interactsWith rdf:resource="#aspirin"/>
+  <interactsWith rdf:resource="#ibuprofen"/>
+  <interactsWith rdf:resource="#prednisolone"/>
+  <interactsWith rdf:resource="#carbamazepine"/>
+  <interactsWith rdf:resource="#phenytoin"/>
+  <interactsWith rdf:resource="#levothyroxine"/>
+  <interactsWith rdf:resource="#doxycycline"/>
+  <interactsWith rdf:resource="#diclofenac"/>
+  <interactsWith rdf:resource="#naproxen"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Варфарин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#aspirin">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <actsOn rdf:resource="#cox1"/>
+  <interactsWith rdf:resource="#warfarin"/>
+  <interactsWith rdf:resource="#prednisolone"/>
+  <interactsWith rdf:resource="#clopidogrel"/>
+  <interactsWith rdf:resource="#naproxen"/>
+  <interactsWith rdf:resource="#sertraline"/>
+  <interactsWith rdf:resource="#fluoxetine"/>
+  <interactsWith rdf:resource="#rivaroxaban"/>
+  <contraindicatedIn rdf:resource="#K25"/>
+  <contraindicatedIn rdf:resource="#J45"/>
+  <contraindicatedIn rdf:resource="#D50"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ацетилсалициловая кислота</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ibuprofen">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <actsOn rdf:resource="#cox1"/>
+  <interactsWith rdf:resource="#warfarin"/>
+  <interactsWith rdf:resource="#furosemide"/>
+  <interactsWith rdf:resource="#enalapril"/>
+  <interactsWith rdf:resource="#prednisolone"/>
+  <contraindicatedIn rdf:resource="#K25"/>
+  <contraindicatedIn rdf:resource="#N18"/>
+  <contraindicatedIn rdf:resource="#I50"/>
+  <contraindicatedIn rdf:resource="#I10"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ибупрофен</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ketoconazole">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <inhibits rdf:resource="#cyp3a4"/>
+  <inhibits rdf:resource="#pgp"/>
+  <metabolizedBy rdf:resource="#cyp3a4"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Кетоконазол</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#simvastatin">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <metabolizedBy rdf:resource="#cyp3a4"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Симвастатин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#clarithromycin">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <inhibits rdf:resource="#cyp3a4"/>
+  <inhibits rdf:resource="#pgp"/>
+  <metabolizedBy rdf:resource="#cyp3a4"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Кларитромицин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#metformin">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <contraindicatedIn rdf:resource="#N17"/>
+  <contraindicatedIn rdf:resource="#N18"/>
+  <contraindicatedIn rdf:resource="#K74"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Метформин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#digoxin">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <actsOn rdf:resource="#na_k_atpase"/>
+  <interactsWith rdf:resource="#verapamil"/>
+  <interactsWith rdf:resource="#amiodarone"/>
+  <interactsWith rdf:resource="#furosemide"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Дигоксин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#verapamil">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <inhibits rdf:resource="#cyp3a4"/>
+  <inhibits rdf:resource="#pgp"/>
+  <metabolizedBy rdf:resource="#cyp3a4"/>
+  <actsOn rdf:resource="#calcium_l"/>
+  <interactsWith rdf:resource="#digoxin"/>
+  <interactsWith rdf:resource="#bisoprolol"/>
+  <interactsWith rdf:resource="#metoprolol"/>
+  <contraindicatedIn rdf:resource="#I50"/>
+  <contraindicatedIn rdf:resource="#I48"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Верапамил</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#paracetamol">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <contraindicatedIn rdf:resource="#K74"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Парацетамол</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#amoxicillin">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Амоксициллин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#fluoxetine">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <inhibits rdf:resource="#cyp2c19"/>
+  <inhibits rdf:resource="#cyp2d6"/>
+  <metabolizedBy rdf:resource="#cyp2d6"/>
+  <actsOn rdf:resource="#sert"/>
+  <interactsWith rdf:resource="#tramadol"/>
+  <interactsWith rdf:resource="#aspirin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Флуоксетин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tramadol">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <metabolizedBy rdf:resource="#cyp2d6"/>
+  <interactsWith rdf:resource="#fluoxetine"/>
+  <interactsWith rdf:resource="#diazepam"/>
+  <contraindicatedIn rdf:resource="#F32"/>
+  <contraindicatedIn rdf:resource="#G40"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Трамадол</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#insulin">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Инсулин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#omeprazole">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <inhibits rdf:resource="#cyp2c19"/>
+  <inhibits rdf:resource="#cyp2c9"/>
+  <metabolizedBy rdf:resource="#cyp2c19"/>
+  <metabolizedBy rdf:resource="#cyp3a4"/>
+  <interactsWith rdf:resource="#levothyroxine"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Омепразол</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#clopidogrel">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <metabolizedBy rdf:resource="#cyp2c19"/>
+  <interactsWith rdf:resource="#aspirin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Клопидогрел</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#amiodarone">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <inhibits rdf:resource="#cyp3a4"/>
+  <inhibits rdf:resource="#cyp2c9"/>
+  <inhibits rdf:resource="#pgp"/>
+  <metabolizedBy rdf:resource="#cyp3a4"/>
+  <actsOn rdf:resource="#herg"/>
+  <interactsWith rdf:resource="#digoxin"/>
+  <interactsWith rdf:resource="#azithromycin"/>
+  <interactsWith rdf:resource="#ciprofloxacin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Амиодарон</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#atorvastatin">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <metabolizedBy rdf:resource="#cyp3a4"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Аторвастатин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#rosuvastatin">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <metabolizedBy rdf:resource="#cyp2c9"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Розувастатин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#enalapril">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <actsOn rdf:resource="#ace"/>
+  <interactsWith rdf:resource="#spironolactone"/>
+  <interactsWith rdf:resource="#ibuprofen"/>
+  <contraindicatedIn rdf:resource="#N18"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Эналаприл</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bisoprolol">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <metabolizedBy rdf:resource="#cyp3a4"/>
+  <actsOn rdf:resource="#beta1"/>
+  <interactsWith rdf:resource="#verapamil"/>
+  <interactsWith rdf:resource="#nifedipine"/>
+  <interactsWith rdf:resource="#salbutamol"/>
+  <contraindicatedIn rdf:resource="#J45"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Бисопролол</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#metoprolol">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <metabolizedBy rdf:resource="#cyp2d6"/>
+  <actsOn rdf:resource="#beta1"/>
+  <interactsWith rdf:resource="#verapamil"/>
+  <contraindicatedIn rdf:resource="#J45"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Метопролол</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#furosemide">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <actsOn rdf:resource="#nkcc2"/>
+  <interactsWith rdf:resource="#digoxin"/>
+  <interactsWith rdf:resource="#ibuprofen"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Фуросемид</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#spironolactone">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <metabolizedBy rdf:resource="#cyp3a4"/>
+  <actsOn rdf:resource="#mr"/>
+  <interactsWith rdf:resource="#enalapril"/>
+  <contraindicatedIn rdf:resource="#N18"/>
+  <contraindicatedIn rdf:resource="#N17"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Спиронолактон</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ciprofloxacin">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <inhibits rdf:resource="#cyp3a4"/>
+  <inhibits rdf:resource="#cyp1a2"/>
+  <interactsWith rdf:resource="#amiodarone"/>
+  <interactsWith rdf:resource="#azithromycin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ципрофлоксацин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#azithromycin">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <inhibits rdf:resource="#cyp3a4"/>
+  <inhibits rdf:resource="#pgp"/>
+  <metabolizedBy rdf:resource="#cyp3a4"/>
+  <interactsWith rdf:resource="#amiodarone"/>
+  <interactsWith rdf:resource="#ciprofloxacin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Азитромицин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#doxycycline">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <interactsWith rdf:resource="#warfarin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Доксициклин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#levothyroxine">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <interactsWith rdf:resource="#warfarin"/>
+  <interactsWith rdf:resource="#omeprazole"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Левотироксин натрия</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sertraline">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <inhibits rdf:resource="#cyp2c19"/>
+  <inhibits rdf:resource="#cyp2d6"/>
+  <metabolizedBy rdf:resource="#cyp2c19"/>
+  <metabolizedBy rdf:resource="#cyp2d6"/>
+  <actsOn rdf:resource="#sert"/>
+  <interactsWith rdf:resource="#aspirin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Сертралин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#diazepam">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <metabolizedBy rdf:resource="#cyp2c19"/>
+  <metabolizedBy rdf:resource="#cyp3a4"/>
+  <interactsWith rdf:resource="#tramadol"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Диазепам</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#phenytoin">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <metabolizedBy rdf:resource="#cyp2c9"/>
+  <interactsWith rdf:resource="#warfarin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Фенитоин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#carbamazepine">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <metabolizedBy rdf:resource="#cyp3a4"/>
+  <interactsWith rdf:resource="#warfarin"/>
+  <contraindicatedIn rdf:resource="#K74"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Карбамазепин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#valproate">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <inhibits rdf:resource="#cyp2c9"/>
+  <contraindicatedIn rdf:resource="#K74"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Вальпроевая кислота</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#prednisolone">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <metabolizedBy rdf:resource="#cyp3a4"/>
+  <interactsWith rdf:resource="#aspirin"/>
+  <interactsWith rdf:resource="#warfarin"/>
+  <interactsWith rdf:resource="#ibuprofen"/>
+  <contraindicatedIn rdf:resource="#E11"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Преднизолон</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#salbutamol">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <interactsWith rdf:resource="#bisoprolol"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Сальбутамол</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#theophylline">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <metabolizedBy rdf:resource="#cyp1a2"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Теофиллин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#nifedipine">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <metabolizedBy rdf:resource="#cyp3a4"/>
+  <actsOn rdf:resource="#calcium_l"/>
+  <interactsWith rdf:resource="#bisoprolol"/>
+  <contraindicatedIn rdf:resource="#I50"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Нифедипин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#naproxen">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <metabolizedBy rdf:resource="#cyp2c9"/>
+  <actsOn rdf:resource="#cox1"/>
+  <interactsWith rdf:resource="#aspirin"/>
+  <interactsWith rdf:resource="#warfarin"/>
+  <contraindicatedIn rdf:resource="#K25"/>
+  <contraindicatedIn rdf:resource="#N18"/>
+  <contraindicatedIn rdf:resource="#I50"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Напроксен</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#diclofenac">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <metabolizedBy rdf:resource="#cyp2c9"/>
+  <actsOn rdf:resource="#cox1"/>
+  <interactsWith rdf:resource="#warfarin"/>
+  <contraindicatedIn rdf:resource="#K25"/>
+  <contraindicatedIn rdf:resource="#N18"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Диклофенак</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#rivaroxaban">
+  <rdf:type rdf:resource="#Ingredient"/>
+  <metabolizedBy rdf:resource="#cyp3a4"/>
+  <actsOn rdf:resource="#fxa"/>
+  <interactsWith rdf:resource="#aspirin"/>
+  <contraindicatedIn rdf:resource="#K74"/>
+  <contraindicatedIn rdf:resource="#N18"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ривароксабан</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_warf">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#warfarin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Варфарин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_asp">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#aspirin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Аспирин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_cardio">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#aspirin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Кардиомагнил</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_keto">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#ketoconazole"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Кетоконазол</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_simva">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#simvastatin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Симвастатин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_clacid">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#clarithromycin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Клацид</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_metf">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#metformin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Метформин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_siofor">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#metformin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Сиофор</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_digox">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#digoxin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Дигоксин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_verap">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#verapamil"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Верапамил</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_para">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#paracetamol"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Парацетамол</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_amox">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#amoxicillin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Амоксициллин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_fluox">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#fluoxetine"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Флуоксетин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_tram">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#tramadol"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Трамадол</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_insul">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#insulin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Инсулин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_ibu">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#ibuprofen"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ибупрофен</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_nurofen">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#ibuprofen"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Нурофен</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_omez">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#omeprazole"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Омепразол</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_ultop">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#omeprazole"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ультоп</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_clop">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#clopidogrel"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Плавикс</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_clopid">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#clopidogrel"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Клопидогрел</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_amio">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#amiodarone"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Амиодарон</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_cordar">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#amiodarone"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Кордарон</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_ator">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#atorvastatin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Аторис</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_liprimar">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#atorvastatin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Липримар</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_rosu">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#rosuvastatin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Розувастатин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_crestor">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#rosuvastatin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Крестор</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_enal">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#enalapril"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Эналаприл</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_enap">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#enalapril"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Энап</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_biso">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#bisoprolol"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Бисопролол</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_concor">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#bisoprolol"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Конкор</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_metop">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#metoprolol"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Метопролол</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_betaloc">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#metoprolol"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Беталок</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_furo">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#furosemide"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Фуросемид</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_lasix">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#furosemide"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Лазикс</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_spiro">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#spironolactone"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Спиронолактон</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_verosp">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#spironolactone"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Верошпирон</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_cipr">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#ciprofloxacin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ципрофлоксацин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_ciprolet">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#ciprofloxacin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ципролет</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_azit">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#azithromycin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Азитромицин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_sumam">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#azithromycin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Сумамед</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_doxy">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#doxycycline"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Доксициклин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_unidox">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#doxycycline"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Юнидокс</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_lthy">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#levothyroxine"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">L-тироксин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_euthyrox">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#levothyroxine"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Эутирокс</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_sert">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#sertraline"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Сертралин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_zoloft">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#sertraline"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Золофт</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_diaz">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#diazepam"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Диазепам</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_relanium">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#diazepam"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Реланиум</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_phen">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#phenytoin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Фенитоин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_diphenin">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#phenytoin"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Дифенин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_carb">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#carbamazepine"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Карбамазепин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_finleps">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#carbamazepine"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Финлепсин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_valp">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#valproate"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Вальпроевая кислота</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_konvulex">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#valproate"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Конвулекс</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_pred">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#prednisolone"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Преднизолон</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_salb">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#salbutamol"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Сальбутамол</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_ventolin">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#salbutamol"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Вентолин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_theo">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#theophylline"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Теофиллин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_euphyllin">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#theophylline"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Эуфиллин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_nifed">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#nifedipine"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Нифедипин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_corinfar">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#nifedipine"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Коринфар</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_napro">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#naproxen"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Напроксен</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_nalgezin">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#naproxen"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Налгезин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_diclo">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#diclofenac"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Диклофенак</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_voltaren">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#diclofenac"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Вольтарен</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_rivar">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#rivaroxaban"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ривароксабан</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D_xarelto">
+  <rdf:type rdf:resource="#Drug"/>
+  <contains rdf:resource="#rivaroxaban"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ксарелто</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#K25">
+  <rdf:type rdf:resource="#Disease"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Язвенная болезнь желудка</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#I10">
+  <rdf:type rdf:resource="#Disease"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Гипертоническая болезнь</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#E11">
+  <rdf:type rdf:resource="#Disease"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Сахарный диабет 2 типа</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#J45">
+  <rdf:type rdf:resource="#Disease"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Бронхиальная астма</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#N17">
+  <rdf:type rdf:resource="#Disease"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Острая почечная недостаточность</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#N18">
+  <rdf:type rdf:resource="#Disease"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Хроническая болезнь почек</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#I48">
+  <rdf:type rdf:resource="#Disease"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Фибрилляция и трепетание предсердий</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#I50">
+  <rdf:type rdf:resource="#Disease"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Хроническая сердечная недостаточность</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#K74">
+  <rdf:type rdf:resource="#Disease"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Цирроз печени</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#F32">
+  <rdf:type rdf:resource="#Disease"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Депрессивный эпизод</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#G40">
+  <rdf:type rdf:resource="#Disease"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Эпилепсия</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#D50">
+  <rdf:type rdf:resource="#Disease"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Железодефицитная анемия</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ace">
+  <rdf:type rdf:resource="#Enzyme"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ангиотензинпревращающий фермент</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#beta1">
+  <rdf:type rdf:resource="#Enzyme"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">β1-адренорецептор</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#calcium_l">
+  <rdf:type rdf:resource="#Enzyme"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">L-кальциевый канал</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#cox1">
+  <rdf:type rdf:resource="#Enzyme"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">COX-1</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#cyp1a2">
+  <rdf:type rdf:resource="#Enzyme"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CYP1A2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#cyp2c19">
+  <rdf:type rdf:resource="#Enzyme"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CYP2C19</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#cyp2c9">
+  <rdf:type rdf:resource="#Enzyme"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CYP2C9</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#cyp2d6">
+  <rdf:type rdf:resource="#Enzyme"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CYP2D6</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#cyp3a4">
+  <rdf:type rdf:resource="#Enzyme"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CYP3A4</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#fxa">
+  <rdf:type rdf:resource="#Enzyme"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Фактор Xa</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#herg">
+  <rdf:type rdf:resource="#Enzyme"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hERG-калиевый канал</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#mr">
+  <rdf:type rdf:resource="#Enzyme"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Минералокортикоидный рецептор</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#na_k_atpase">
+  <rdf:type rdf:resource="#Enzyme"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Na+/K+-АТФаза</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#nkcc2">
+  <rdf:type rdf:resource="#Enzyme"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">NKCC2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#pgp">
+  <rdf:type rdf:resource="#Enzyme"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">P-гликопротеин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sert">
+  <rdf:type rdf:resource="#Enzyme"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Серотониновый транспортёр</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#vkorc1">
+  <rdf:type rdf:resource="#Enzyme"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">VKORC1</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SE_warfarin">
+  <rdf:type rdf:resource="#SideEffect"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тяжёлый побочный эффект</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SE_aspirin">
+  <rdf:type rdf:resource="#SideEffect"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тяжёлый побочный эффект</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SE_naproxen">
+  <rdf:type rdf:resource="#SideEffect"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тяжёлый побочный эффект</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SE_ibuprofen">
+  <rdf:type rdf:resource="#SideEffect"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тяжёлый побочный эффект</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SE_diclofenac">
+  <rdf:type rdf:resource="#SideEffect"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тяжёлый побочный эффект</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SE_simvastatin">
+  <rdf:type rdf:resource="#SideEffect"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тяжёлый побочный эффект</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SE_atorvastatin">
+  <rdf:type rdf:resource="#SideEffect"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тяжёлый побочный эффект</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SE_rosuvastatin">
+  <rdf:type rdf:resource="#SideEffect"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тяжёлый побочный эффект</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SE_fluoxetine">
+  <rdf:type rdf:resource="#SideEffect"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тяжёлый побочный эффект</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SE_sertraline">
+  <rdf:type rdf:resource="#SideEffect"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тяжёлый побочный эффект</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SE_tramadol">
+  <rdf:type rdf:resource="#SideEffect"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тяжёлый побочный эффект</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SE_metformin">
+  <rdf:type rdf:resource="#SideEffect"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тяжёлый побочный эффект</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SE_valproate">
+  <rdf:type rdf:resource="#SideEffect"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тяжёлый побочный эффект</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SE_amiodarone">
+  <rdf:type rdf:resource="#SideEffect"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тяжёлый побочный эффект</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SE_azithromycin">
+  <rdf:type rdf:resource="#SideEffect"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тяжёлый побочный эффект</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SE_ciprofloxacin">
+  <rdf:type rdf:resource="#SideEffect"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тяжёлый побочный эффект</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SE_spironolactone">
+  <rdf:type rdf:resource="#SideEffect"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тяжёлый побочный эффект</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SE_enalapril">
+  <rdf:type rdf:resource="#SideEffect"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тяжёлый побочный эффект</rdfs:label>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>

@@ -1,0 +1,634 @@
+{
+  "dataset": {
+    "path": "/home/ubuntu/Yandex.Disk/Универ (1)/4-й курс/Языки инженерии/Курсовая/Система/data/synthetic.csv",
+    "sha256": "5f41a512b85a38e6061be1d3f5156b0e1fb78ca46e872ab92dc8c6de618eb36c",
+    "rows": 20000,
+    "class_distribution": {
+      "none": 7651,
+      "minor": 4580,
+      "moderate": 3321,
+      "severe": 4448
+    }
+  },
+  "splits": {
+    "random": {
+      "sizes": {
+        "train": 13000,
+        "validation": 3000,
+        "test": 4000
+      },
+      "candidates": {
+        "decision_tree": {
+          "params": {
+            "max_depth": 8
+          },
+          "validation": {
+            "accuracy": 0.5446666666666666,
+            "macro_f1": 0.527399051671934,
+            "per_class": {
+              "none": {
+                "precision": 0.7208588957055214,
+                "recall": 0.6141114982578397,
+                "f1": 0.6632173095014111,
+                "support": 1148
+              },
+              "minor": {
+                "precision": 0.34979973297730305,
+                "recall": 0.3813682678311499,
+                "f1": 0.3649025069637883,
+                "support": 687
+              },
+              "moderate": {
+                "precision": 0.31462333825701627,
+                "recall": 0.42771084337349397,
+                "f1": 0.3625531914893617,
+                "support": 498
+              },
+              "severe": {
+                "precision": 0.761744966442953,
+                "recall": 0.6806596701649176,
+                "f1": 0.718923198733175,
+                "support": 667
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "none",
+                "minor",
+                "moderate",
+                "severe"
+              ],
+              "values": [
+                [
+                  705,
+                  310,
+                  121,
+                  12
+                ],
+                [
+                  213,
+                  262,
+                  178,
+                  34
+                ],
+                [
+                  51,
+                  138,
+                  213,
+                  96
+                ],
+                [
+                  9,
+                  39,
+                  165,
+                  454
+                ]
+              ]
+            }
+          }
+        },
+        "logistic_regression": {
+          "params": {
+            "C": 1.0
+          },
+          "validation": {
+            "accuracy": 0.5783333333333334,
+            "macro_f1": 0.5488501563656845,
+            "per_class": {
+              "none": {
+                "precision": 0.7381615598885793,
+                "recall": 0.6925087108013938,
+                "f1": 0.7146067415730337,
+                "support": 1148
+              },
+              "minor": {
+                "precision": 0.35650887573964496,
+                "recall": 0.3508005822416303,
+                "f1": 0.3536316947909024,
+                "support": 687
+              },
+              "moderate": {
+                "precision": 0.33278688524590166,
+                "recall": 0.40763052208835343,
+                "f1": 0.3664259927797834,
+                "support": 498
+              },
+              "severe": {
+                "precision": 0.7786499215070644,
+                "recall": 0.7436281859070465,
+                "f1": 0.7607361963190185,
+                "support": 667
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "none",
+                "minor",
+                "moderate",
+                "severe"
+              ],
+              "values": [
+                [
+                  795,
+                  271,
+                  78,
+                  4
+                ],
+                [
+                  227,
+                  241,
+                  196,
+                  23
+                ],
+                [
+                  48,
+                  133,
+                  203,
+                  114
+                ],
+                [
+                  7,
+                  31,
+                  133,
+                  496
+                ]
+              ]
+            }
+          }
+        },
+        "random_forest": {
+          "params": {
+            "n_estimators": 100
+          },
+          "validation": {
+            "accuracy": 0.5883333333333334,
+            "macro_f1": 0.549263831526507,
+            "per_class": {
+              "none": {
+                "precision": 0.6947014297729184,
+                "recall": 0.7195121951219512,
+                "f1": 0.7068891741548995,
+                "support": 1148
+              },
+              "minor": {
+                "precision": 0.3798319327731092,
+                "recall": 0.3289665211062591,
+                "f1": 0.35257410296411856,
+                "support": 687
+              },
+              "moderate": {
+                "precision": 0.3578336557059961,
+                "recall": 0.3714859437751004,
+                "f1": 0.3645320197044335,
+                "support": 498
+              },
+              "severe": {
+                "precision": 0.7553648068669528,
+                "recall": 0.7916041979010495,
+                "f1": 0.7730600292825769,
+                "support": 667
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "none",
+                "minor",
+                "moderate",
+                "severe"
+              ],
+              "values": [
+                [
+                  826,
+                  223,
+                  89,
+                  10
+                ],
+                [
+                  274,
+                  226,
+                  145,
+                  42
+                ],
+                [
+                  81,
+                  113,
+                  185,
+                  119
+                ],
+                [
+                  8,
+                  33,
+                  98,
+                  528
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "selected": {
+        "family": "random_forest",
+        "params": {
+          "n_estimators": 100
+        }
+      },
+      "threshold": {
+        "threshold": 0.49,
+        "f1": 0.788034188034188,
+        "precision": 0.7846808510638298,
+        "recall": 0.7914163090128755
+      },
+      "test": {
+        "accuracy": 0.57825,
+        "macro_f1": 0.5337392618864889,
+        "per_class": {
+          "none": {
+            "precision": 0.705771643663739,
+            "recall": 0.7352941176470589,
+            "f1": 0.7202304737516005,
+            "support": 1530
+          },
+          "minor": {
+            "precision": 0.353099730458221,
+            "recall": 0.28602620087336245,
+            "f1": 0.316043425814234,
+            "support": 916
+          },
+          "moderate": {
+            "precision": 0.33197278911564626,
+            "recall": 0.3674698795180723,
+            "f1": 0.3488205861329521,
+            "support": 664
+          },
+          "severe": {
+            "precision": 0.7341227125941873,
+            "recall": 0.7662921348314606,
+            "f1": 0.7498625618471688,
+            "support": 890
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "none",
+            "minor",
+            "moderate",
+            "severe"
+          ],
+          "values": [
+            [
+              1125,
+              262,
+              123,
+              20
+            ],
+            [
+              364,
+              262,
+              225,
+              65
+            ],
+            [
+              87,
+              171,
+              244,
+              162
+            ],
+            [
+              18,
+              47,
+              143,
+              682
+            ]
+          ]
+        },
+        "high_risk": {
+          "threshold": 0.49,
+          "precision": 0.7613350125944585,
+          "recall": 0.777992277992278,
+          "f1": 0.7695735200509229
+        }
+      }
+    },
+    "group": {
+      "sizes": {
+        "train": 12837,
+        "validation": 3207,
+        "test": 3956
+      },
+      "candidates": {
+        "decision_tree": {
+          "params": {
+            "max_depth": 8
+          },
+          "validation": {
+            "accuracy": 0.5469285937012784,
+            "macro_f1": 0.5237189997064945,
+            "per_class": {
+              "none": {
+                "precision": 0.7232142857142857,
+                "recall": 0.6526994359387591,
+                "f1": 0.6861499364675985,
+                "support": 1241
+              },
+              "minor": {
+                "precision": 0.35800807537012114,
+                "recall": 0.35704697986577183,
+                "f1": 0.3575268817204301,
+                "support": 745
+              },
+              "moderate": {
+                "precision": 0.31636863823933975,
+                "recall": 0.4331450094161959,
+                "f1": 0.3656597774244833,
+                "support": 531
+              },
+              "severe": {
+                "precision": 0.7260940032414911,
+                "recall": 0.6492753623188405,
+                "f1": 0.685539403213466,
+                "support": 690
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "none",
+                "minor",
+                "moderate",
+                "severe"
+              ],
+              "values": [
+                [
+                  810,
+                  290,
+                  127,
+                  14
+                ],
+                [
+                  248,
+                  266,
+                  184,
+                  47
+                ],
+                [
+                  47,
+                  146,
+                  230,
+                  108
+                ],
+                [
+                  15,
+                  41,
+                  186,
+                  448
+                ]
+              ]
+            }
+          }
+        },
+        "logistic_regression": {
+          "params": {
+            "C": 0.1
+          },
+          "validation": {
+            "accuracy": 0.6027439975054568,
+            "macro_f1": 0.5692109681533416,
+            "per_class": {
+              "none": {
+                "precision": 0.7459546925566343,
+                "recall": 0.7429492344883158,
+                "f1": 0.7444489301574485,
+                "support": 1241
+              },
+              "minor": {
+                "precision": 0.39215686274509803,
+                "recall": 0.348993288590604,
+                "f1": 0.3693181818181818,
+                "support": 745
+              },
+              "moderate": {
+                "precision": 0.3689922480620155,
+                "recall": 0.448210922787194,
+                "f1": 0.40476190476190477,
+                "support": 531
+              },
+              "severe": {
+                "precision": 0.7737556561085973,
+                "recall": 0.7434782608695653,
+                "f1": 0.7583148558758315,
+                "support": 690
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "none",
+                "minor",
+                "moderate",
+                "severe"
+              ],
+              "values": [
+                [
+                  922,
+                  232,
+                  79,
+                  8
+                ],
+                [
+                  254,
+                  260,
+                  193,
+                  38
+                ],
+                [
+                  51,
+                  138,
+                  238,
+                  104
+                ],
+                [
+                  9,
+                  33,
+                  135,
+                  513
+                ]
+              ]
+            }
+          }
+        },
+        "random_forest": {
+          "params": {
+            "n_estimators": 200
+          },
+          "validation": {
+            "accuracy": 0.5921421889616464,
+            "macro_f1": 0.5459693099252171,
+            "per_class": {
+              "none": {
+                "precision": 0.7062831188493566,
+                "recall": 0.7518130539887188,
+                "f1": 0.7283372365339579,
+                "support": 1241
+              },
+              "minor": {
+                "precision": 0.39625850340136054,
+                "recall": 0.312751677852349,
+                "f1": 0.3495873968492123,
+                "support": 745
+              },
+              "moderate": {
+                "precision": 0.34798534798534797,
+                "recall": 0.3578154425612053,
+                "f1": 0.3528319405756732,
+                "support": 531
+              },
+              "severe": {
+                "precision": 0.7220744680851063,
+                "recall": 0.7869565217391304,
+                "f1": 0.753120665742025,
+                "support": 690
+              }
+            },
+            "confusion_matrix": {
+              "labels": [
+                "none",
+                "minor",
+                "moderate",
+                "severe"
+              ],
+              "values": [
+                [
+                  933,
+                  203,
+                  90,
+                  15
+                ],
+                [
+                  295,
+                  233,
+                  165,
+                  52
+                ],
+                [
+                  76,
+                  123,
+                  190,
+                  142
+                ],
+                [
+                  17,
+                  29,
+                  101,
+                  543
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "selected": {
+        "family": "logistic_regression",
+        "params": {
+          "C": 0.1
+        }
+      },
+      "threshold": {
+        "threshold": 0.5,
+        "f1": 0.7975806451612903,
+        "precision": 0.7855440826052422,
+        "recall": 0.80999180999181
+      },
+      "test": {
+        "accuracy": 0.5879676440849343,
+        "macro_f1": 0.558094410714107,
+        "per_class": {
+          "none": {
+            "precision": 0.7639664804469274,
+            "recall": 0.7044430135222151,
+            "f1": 0.732998324958124,
+            "support": 1553
+          },
+          "minor": {
+            "precision": 0.37971698113207547,
+            "recall": 0.35658914728682173,
+            "f1": 0.36778983438035406,
+            "support": 903
+          },
+          "moderate": {
+            "precision": 0.34265734265734266,
+            "recall": 0.44144144144144143,
+            "f1": 0.3858267716535433,
+            "support": 666
+          },
+          "severe": {
+            "precision": 0.7530562347188264,
+            "recall": 0.7386091127098321,
+            "f1": 0.7457627118644068,
+            "support": 834
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "none",
+            "minor",
+            "moderate",
+            "severe"
+          ],
+          "values": [
+            [
+              1094,
+              335,
+              113,
+              11
+            ],
+            [
+              263,
+              322,
+              272,
+              46
+            ],
+            [
+              67,
+              160,
+              294,
+              145
+            ],
+            [
+              8,
+              31,
+              179,
+              616
+            ]
+          ]
+        },
+        "high_risk": {
+          "threshold": 0.5,
+          "precision": 0.759375,
+          "recall": 0.81,
+          "f1": 0.7838709677419354
+        }
+      }
+    }
+  },
+  "ablation": {
+    "dropped_features": [
+      "n_drugs",
+      "dose_max_ratio",
+      "dose_mean_ratio"
+    ],
+    "macro_f1": 0.5625946095898512,
+    "accuracy": 0.5937815975733064,
+    "delta_macro_f1": -0.004500198875744155
+  },
+  "primary_split": "group",
+  "selected": {
+    "family": "logistic_regression",
+    "params": {
+      "C": 0.1
+    }
+  },
+  "threshold": {
+    "threshold": 0.5,
+    "f1": 0.7975806451612903,
+    "precision": 0.7855440826052422,
+    "recall": 0.80999180999181
+  }
+}

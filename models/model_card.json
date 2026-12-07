@@ -1,0 +1,189 @@
+{
+  "model": {
+    "family": "logistic_regression",
+    "params": {
+      "C": 0.1
+    },
+    "file": "model.pkl"
+  },
+  "features": [
+    "age",
+    "n_drugs",
+    "n_diseases",
+    "group_ace_inhibitor",
+    "group_analgesic",
+    "group_antiarrhythmic",
+    "group_anticoagulant",
+    "group_anticonvulsant",
+    "group_antifungal",
+    "group_antiplatelet",
+    "group_benzodiazepine",
+    "group_beta2_agonist",
+    "group_beta_blocker",
+    "group_biguanide",
+    "group_bronchodilator",
+    "group_calcium_channel_blocker",
+    "group_cardiac_glycoside",
+    "group_factor_xa_inhibitor",
+    "group_fluoroquinolone",
+    "group_glucocorticoid",
+    "group_hormone",
+    "group_loop_diuretic",
+    "group_macrolide",
+    "group_nsaid",
+    "group_opioid",
+    "group_penicillin",
+    "group_potassium_sparing_diuretic",
+    "group_ppi",
+    "group_ssri",
+    "group_statin",
+    "group_tetracycline",
+    "group_thyroid_hormone",
+    "ingredient_amiodarone",
+    "ingredient_amoxicillin",
+    "ingredient_aspirin",
+    "ingredient_atorvastatin",
+    "ingredient_azithromycin",
+    "ingredient_bisoprolol",
+    "ingredient_carbamazepine",
+    "ingredient_ciprofloxacin",
+    "ingredient_clarithromycin",
+    "ingredient_clopidogrel",
+    "ingredient_diazepam",
+    "ingredient_diclofenac",
+    "ingredient_digoxin",
+    "ingredient_doxycycline",
+    "ingredient_enalapril",
+    "ingredient_fluoxetine",
+    "ingredient_furosemide",
+    "ingredient_ibuprofen",
+    "ingredient_insulin",
+    "ingredient_ketoconazole",
+    "ingredient_levothyroxine",
+    "ingredient_metformin",
+    "ingredient_metoprolol",
+    "ingredient_naproxen",
+    "ingredient_nifedipine",
+    "ingredient_omeprazole",
+    "ingredient_paracetamol",
+    "ingredient_phenytoin",
+    "ingredient_prednisolone",
+    "ingredient_rivaroxaban",
+    "ingredient_rosuvastatin",
+    "ingredient_salbutamol",
+    "ingredient_sertraline",
+    "ingredient_simvastatin",
+    "ingredient_spironolactone",
+    "ingredient_theophylline",
+    "ingredient_tramadol",
+    "ingredient_valproate",
+    "ingredient_verapamil",
+    "ingredient_warfarin",
+    "disease_D50",
+    "disease_E11",
+    "disease_F32",
+    "disease_G40",
+    "disease_I10",
+    "disease_I48",
+    "disease_I50",
+    "disease_J45",
+    "disease_K25",
+    "disease_K74",
+    "disease_N17",
+    "disease_N18",
+    "dose_max_ratio",
+    "dose_mean_ratio",
+    "n_inhibit_metab_pairs",
+    "n_shared_target_pairs",
+    "n_duplicate_ingredient_pairs",
+    "n_food_pairs",
+    "alcohol",
+    "grapefruit"
+  ],
+  "target": "severity",
+  "classes": [
+    "none",
+    "minor",
+    "moderate",
+    "severe"
+  ],
+  "threshold": 0.5,
+  "threshold_selection": {
+    "metric": "f1",
+    "positive_classes": [
+      "moderate",
+      "severe"
+    ],
+    "split": "validation",
+    "value": 0.7975806451612903,
+    "precision": 0.7855440826052422,
+    "recall": 0.80999180999181
+  },
+  "seed": 42,
+  "generator_weights": {
+    "intercept": -4.2,
+    "age": 1.2,
+    "polypharmacy": 0.35,
+    "comorbidity": 0.45,
+    "dose": 0.9,
+    "interaction_severe": 2.0,
+    "interaction_moderate": 1.0,
+    "interaction_minor": 0.3,
+    "inhibit_metabolism": 1.4,
+    "shared_target": 0.7,
+    "contraindication_absolute": 3.0,
+    "contraindication_relative": 1.1,
+    "min_age_violation": 2.2,
+    "duplicate_ingredient": 0.5,
+    "severe_side_effect": 0.5,
+    "alcohol": 0.9,
+    "grapefruit": 0.5,
+    "noise_sigma": 1.0
+  },
+  "class_thresholds": [
+    [
+      0.2,
+      "none"
+    ],
+    [
+      0.45,
+      "minor"
+    ],
+    [
+      0.75,
+      "moderate"
+    ]
+  ],
+  "dataset": {
+    "path": "/home/ubuntu/Yandex.Disk/Универ (1)/4-й курс/Языки инженерии/Курсовая/Система/data/synthetic.csv",
+    "sha256": "5f41a512b85a38e6061be1d3f5156b0e1fb78ca46e872ab92dc8c6de618eb36c",
+    "rows": 20000,
+    "class_distribution": {
+      "none": 7651,
+      "minor": 4580,
+      "moderate": 3321,
+      "severe": 4448
+    }
+  },
+  "test_metrics": {
+    "macro_f1": 0.558094410714107,
+    "accuracy": 0.5879676440849343,
+    "high_risk": {
+      "threshold": 0.5,
+      "precision": 0.759375,
+      "recall": 0.81,
+      "f1": 0.7838709677419354
+    }
+  },
+  "ablation": {
+    "dropped_features": [
+      "n_drugs",
+      "dose_max_ratio",
+      "dose_mean_ratio"
+    ],
+    "macro_f1": 0.5625946095898512,
+    "accuracy": 0.5937815975733064,
+    "delta_macro_f1": -0.004500198875744155
+  },
+  "synthetic_disclaimer": "Метки получены имитационной моделью; клиническая валидность не заявляется. Проверяются воспроизводимость и согласованность."
+}

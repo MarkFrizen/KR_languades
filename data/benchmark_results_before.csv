@@ -1,0 +1,15 @@
+# runs=20
+# python=3.12.3
+# swipl=SWI-Prolog version 9.0.4 for x86_64-linux
+# kb_ingredients=40
+# kb_drugs=68
+# kb_enzymes=17
+# kb_interactions=32
+# model_family=logistic_regression
+# measured_at=2026-11-30T14:05:00+03:00
+# note=замеры до правки рекурсии (max_indirect_depth=10, без запрета повторного фермента); выполнены тем же способом (time.perf_counter), но до появления benchmark.py, поэтому runs=20 и нет p95 по всем операциям
+operation,runs,median_ms,p95_ms,max_ms,mean_ms
+init,5,51.000,51.000,51.000,51.000
+check_only,20,0.600,0.600,0.600,0.600
+set_patient_and_check,200,0.540,0.540,0.540,0.540
+materialize,5,73.000,73.000,73.000,73.000

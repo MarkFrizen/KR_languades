@@ -1,0 +1,14 @@
+# runs=100
+# python=3.12.3
+# swipl=SWI-Prolog version 9.0.4 for x86_64-linux
+# kb_ingredients=40
+# kb_drugs=68
+# kb_enzymes=17
+# kb_interactions=32
+# model_family=logistic_regression
+# measured_at=2026-12-01T17:37:21+03:00
+operation,runs,median_ms,p95_ms,max_ms,mean_ms
+init,100,47.158,50.150,902.895,55.950
+check_only,100,0.875,0.973,9.560,0.970
+set_patient_and_check,100,1.037,1.093,1.172,1.039
+materialize,100,3.099,3.138,3.196,3.099
