@@ -14,7 +14,6 @@ from drugchecker.cli import run_cli
 PROLOG_DIR = Path(__file__).resolve().parent / "prolog"
 MODEL_PATH = Path(__file__).resolve().parent / "models" / "model.pkl"
 
-
 def build_parser() -> argparse.ArgumentParser:
     """Собрать парсер аргументов командной строки."""
     parser = argparse.ArgumentParser(
